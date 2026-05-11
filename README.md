@@ -1,6 +1,6 @@
-# JWT Auth API — Secure REST Authentication Backend
+# JWT Auth API: Secure REST Authentication Backend
 
-> A production-structured Node.js REST API implementing full JWT-based authentication — signup, login, role-based access control, and protected routes — built with Express, MongoDB, and bcrypt.
+> A production-structured Node.js REST API implementing full JWT-based authentication, signup, login, role-based access control, and protected routes, built with Express, MongoDB, and bcrypt.
 
 ---
 
@@ -23,7 +23,7 @@
 
 JWT Auth API is a backend authentication service that handles user registration, login, and role-gated route access. It issues signed **JSON Web Tokens** on successful login, stores passwords as **bcrypt hashes**, and enforces access via a reusable **JWT middleware** chain.
 
-The project is structured around the **MVC pattern** — models, controllers, middleware, and routes are each in their own layer — making it easy to extend or plug into any frontend. Three user roles (`Admin`, `Payed`, `Free`) are enforced at the route level, demonstrating real-world RBAC from day one.
+The project is structured around the **MVC pattern**: models, controllers, middleware, and routes are each in their own layer, making it easy to extend or plug into any frontend. Three user roles (`Admin`, `Payed`, `Free`) are enforced at the route level, demonstrating real-world RBAC from day one.
 
 ---
 
@@ -31,14 +31,14 @@ The project is structured around the **MVC pattern** — models, controllers, mi
 
 | Technology | Purpose |
 |---|---|
-| **Node.js** | Runtime — async I/O, non-blocking request handling |
+| **Node.js** | Runtime: async I/O, non-blocking request handling |
 | **Express.js** | HTTP server, routing, middleware pipeline |
 | **MongoDB + Mongoose** | NoSQL persistence; schema definition with validation |
-| **bcrypt** | Password hashing with salt rounds — plaintext never stored |
-| **jsonwebtoken (JWT)** | Stateless auth tokens — signed, expiry-scoped, role-embedded |
-| **dotenv** | Environment variable management — secrets out of source |
+| **bcrypt** | Password hashing with salt rounds, plaintext never stored |
+| **jsonwebtoken (JWT)** | Stateless auth tokens, signed, expiry-scoped, role-embedded |
+| **dotenv** | Environment variable management, secrets out of source |
 
-> **Design Decision:** JWT payload carries `email`, `id`, and `role` — all the data needed for authorization decisions downstream, with no extra DB round-trips per request.
+> **Design Decision:** JWT payload carries `email`, `id`, and `role`, all the data needed for authorization decisions downstream, with no extra DB round-trips per request.
 
 ---
 
@@ -48,20 +48,20 @@ The project is structured around the **MVC pattern** — models, controllers, mi
 ├── config/
 │   └── db.js              # Mongoose connection with error handling and process exit on failure
 ├── controllers/
-│   └── authC.js           # loginC and signupC — core auth business logic
+│   └── authC.js           # loginC and signupC: core auth business logic
 ├── middleware/
 │   └── auth.js            # JWT verify middleware + isAdmin role gate
 ├── models/
-│   └── user.js            # Mongoose User schema — name, email, password, role, date
+│   └── user.js            # Mongoose User schema: name, email, password, role, date
 ├── routes/
-│   └── route.js           # Route declarations — public + protected endpoints
-├── index.js               # App entry — Express setup, CORS headers, DB init, server start
+│   └── route.js           # Route declarations, public + protected endpoints
+├── index.js               # App entry: Express setup, CORS headers, DB init, server start
 ├── .env.example           # Environment variable template (safe to commit)
 ├── package.json           # Dependencies and npm scripts
 └── .gitignore
 ```
 
-**Architecture pattern:** Strict MVC layering — routes delegate to controllers, controllers use models, middleware sits between. Each layer is independently testable and replaceable.
+**Architecture pattern:** Strict MVC layering: routes delegate to controllers, controllers use models, middleware sits between. Each layer is independently testable and replaceable.
 
 ---
 
@@ -69,7 +69,7 @@ The project is structured around the **MVC pattern** — models, controllers, mi
 
 **Password Security with bcrypt**
 
-Passwords are hashed with `bcrypt.hash(password, 10)` before storage — 10 salt rounds balance security and performance. Login uses `bcrypt.compare` to verify without ever decrypting.
+Passwords are hashed with `bcrypt.hash(password, 10)` before storage, 10 salt rounds balance security and performance. Login uses `bcrypt.compare` to verify without ever decrypting.
 
 **JWT Issuance and Cookie Delivery**
 
@@ -77,23 +77,23 @@ On successful login, a JWT is signed with a secret key, set to expire in **2 hou
 
 **Role-Based Access Control (RBAC)**
 
-`auth` middleware verifies the JWT; `isAdmin` middleware checks the decoded role. Routes chain both: `router.get('/admin', auth, isAdmin, handler)` — clean, composable guard pattern.
+`auth` middleware verifies the JWT; `isAdmin` middleware checks the decoded role. Routes chain both: `router.get('/admin', auth, isAdmin, handler)` : clean, composable guard pattern.
 
 **CORS Middleware**
 
-Manual CORS headers allow cross-origin requests from any origin with explicit method and header allowlists — ready to be tightened to specific origins in production.
+Manual CORS headers allow cross-origin requests from any origin with explicit method and header allowlists, ready to be tightened to specific origins in production.
 
 **Graceful DB Connection**
 
-`db.js` catches Mongoose connection failures, logs the error, and calls `process.exit(1)` — preventing the server from silently running without a database.
+`db.js` catches Mongoose connection failures, logs the error, and calls `process.exit(1)`, preventing the server from silently running without a database.
 
 ---
 
 ## Key Insights
 
-- **Separation of concerns:** Each file has one job. Adding a new resource means adding a model, a controller, and a route file — no existing code changes needed.
+- **Separation of concerns:** Each file has one job. Adding a new resource means adding a model, a controller, and a route file, no existing code changes needed.
 - **Security by default:** Passwords are never stored or returned in plaintext. The `password` field is explicitly deleted from the response object before sending login data back to the client.
-- **Stateless auth scales horizontally:** JWT removes server-side session state — any instance can verify any token with just the shared secret.
+- **Stateless auth scales horizontally:** JWT removes server-side session state, any instance can verify any token with just the shared secret.
 - **Role enum at schema level:** `enum: ["Admin", "Payed", "Free"]` enforces valid roles at the database layer, not just in application logic.
 
 ---
@@ -102,9 +102,9 @@ Manual CORS headers allow cross-origin requests from any origin with explicit me
 
 | Method | Route | Access | Description |
 |---|---|---|---|
-| `POST` | `/signup` | Public | Register a new user — hashes password, stores to DB |
-| `POST` | `/login` | Public | Authenticate user — returns JWT in cookie + response body |
-| `GET` | `/admin` | JWT + Admin | Protected route — requires valid token and Admin role |
+| `POST` | `/signup` | Public | Register a new user, hashes password, stores to DB |
+| `POST` | `/login` | Public | Authenticate user, returns JWT in cookie + response body |
+| `GET` | `/admin` | JWT + Admin | Protected route, requires valid token and Admin role |
 
 ---
 
@@ -126,7 +126,7 @@ npm install
 **Step 3: Configure environment variables**
 ```bash
 cp .env.example .env
-# Edit .env — set your MongoDB URI and a strong JWT secret key
+# Edit .env, set your MongoDB URI and a strong JWT secret key
 ```
 
 **Step 4: Start the server**
@@ -136,7 +136,7 @@ npm start
 npm run dev
 ```
 
-Server runs at `http://localhost:3000` by default. No frontend required — test endpoints with Postman or cURL.
+Server runs at `http://localhost:3000` by default. No frontend required, test endpoints with Postman or cURL.
 
 **Sample signup request:**
 ```bash
@@ -149,14 +149,14 @@ curl -X POST http://localhost:3000/signup \
 
 ## Result and Conclusion
 
-This project demonstrates backend fundamentals applied correctly — clean architecture, real security practices, and a working auth flow from signup to protected route access.
+This project demonstrates backend fundamentals applied correctly: clean architecture, real security practices, and a working auth flow from signup to protected route access.
 
 **Key achievements:**
-- ✅ bcrypt password hashing — plaintext never persisted or returned
-- ✅ JWT with role payload — stateless auth, no session store needed
-- ✅ httpOnly cookie delivery — XSS-resistant token transport
-- ✅ Composable middleware chain — `auth` + `isAdmin` stack cleanly on any route
-- ✅ MVC structure — each layer independently replaceable or testable
+- ✅ bcrypt password hashing: plaintext never persisted or returned
+- ✅ JWT with role payload: stateless auth, no session store needed
+- ✅ httpOnly cookie delivery: XSS-resistant token transport
+- ✅ Composable middleware chain: `auth` + `isAdmin` stack cleanly on any route
+- ✅ MVC structure: each layer independently replaceable or testable
 
 ---
 
